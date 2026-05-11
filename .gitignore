@@ -20,6 +20,9 @@ venv/
 *.jpg
 *.png
 
+# Logs
+*.log
+
 # Temp files
 temp/
 
