@@ -1,0 +1,200 @@
+<view class="page">
+  <view class="hero-card hero-card-guardian {{notificationCount > 0 ? 'hero-high' : guardianCount > 0 ? 'hero-low' : 'hero-idle'}}">
+    <view class="hero-topline">家庭干预中心</view>
+    <view class="hero-title">监护联动 / 风险干预工作台</view>
+    <view class="hero-desc">以“风险命中 → 触发通知 → 家庭协同 → 留痕复盘”为主线，突出高风险事件不仅被识别，还能继续进入监护干预链路。</view>
+    <view class="hero-status-row">
+      <view class="status-pill {{notificationCount > 0 ? 'status-high' : guardianCount > 0 ? 'status-low' : 'status-idle'}}">
+        {{notificationCount > 0 ? '监护联动记录已接入' : guardianCount > 0 ? '监护关系已配置' : '等待配置监护关系'}}
+      </view>
+      <view class="hero-mini-meta">{{contextMessage || '支持新增监护人、切换通知级别并查看通知历史'}}</view>
+    </view>
+  </view>
+
+  <view class="panel action-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">联动操作</view>
+        <view class="action-hint">可直接新增监护人、刷新数据，并在列表中调整通知级别。</view>
+      </view>
+      <view class="mini-badge">闭环干预</view>
+    </view>
+    <view class="action-row nav-row">
+      <button class="ghost-btn nav-btn" bindtap="toggleCreateForm">{{showCreateForm ? '收起表单' : '新增监护人'}}</button>
+      <button class="ghost-btn nav-btn" loading="{{loading}}" bindtap="loadGuardianSection">刷新数据</button>
+    </view>
+    <view wx:if="{{actionMessage}}" class="panel success-panel feedback-panel">
+      <view class="success-text">{{actionMessage}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showCreateForm}}" class="panel form-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">新增监护人</view>
+        <view class="action-hint">创建监护关系后，可在高风险场景下承接通知与干预动作。</view>
+      </view>
+      <view class="mini-badge">新增关系</view>
+    </view>
+    <input class="form-input" placeholder="请输入监护人姓名" value="{{formName}}" data-field="name" bindinput="handleCreateInput" />
+    <input class="form-input" placeholder="请输入监护人电话" value="{{formPhone}}" data-field="phone" bindinput="handleCreateInput" />
+    <picker mode="selector" range="{{['high','all']}}" value="{{formLevel === 'all' ? 1 : 0}}" data-field="level" bindchange="handleCreateInput">
+      <view class="form-picker">通知级别：{{guardianLevelLabelMap[formLevel] || formLevel}}</view>
+    </picker>
+    <view class="action-row">
+      <button class="secondary-btn" loading="{{loading}}" bindtap="submitCreateGuardian">保存监护人</button>
+    </view>
+  </view>
+
+  <view wx:if="{{contextMessage}}" class="panel context-panel">
+    <view class="context-title">检测联动提示</view>
+    <view class="helper-text">{{contextMessage}}</view>
+  </view>
+
+  <view wx:if="{{linkedActionMessage}}" class="panel linked-panel">
+    <view class="section-title">来自历史页的联动</view>
+    <view class="helper-text">{{linkedActionMessage}}</view>
+  </view>
+
+  <view wx:if="{{suggestedActionTitle}}" class="panel suggestion-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">建议动作</view>
+        <view class="suggestion-title">{{suggestedActionTitle}}</view>
+      </view>
+      <view class="mini-badge">优先处理</view>
+    </view>
+    <view class="helper-text">{{suggestedActionDescription}}</view>
+    <view class="action-row">
+      <button class="secondary-btn" loading="{{loading}}" bindtap="handleSuggestedAction">{{suggestedActionButtonText}}</button>
+    </view>
+  </view>
+
+  <view class="panel summary-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">联动状态总览</view>
+        <view class="summary-desc">共 {{guardianCount}} 位监护人，{{notificationCount}} 条通知记录。</view>
+      </view>
+      <view class="mini-badge">统计概览</view>
+    </view>
+    <view class="summary-grid guardian-summary-grid">
+      <view class="summary-item">
+        <view class="summary-value">{{guardianCount}}</view>
+        <view class="summary-label">已绑定监护人</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value summary-high">{{notificationCount}}</view>
+        <view class="summary-label">通知总数</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{successNotificationCount}}</view>
+        <view class="summary-label">发送成功</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{pendingNotificationCount}}</view>
+        <view class="summary-label">处理中</view>
+      </view>
+    </view>
+    <view class="helper-text guardian-summary-note">最近联动对象：{{latestGuardianName}}</view>
+  </view>
+
+  <view class="panel guardian-strategy-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">监护策略说明</view>
+        <view class="action-hint">把监护页升级成可讲解的干预工作台，但不改动现有通知与配置逻辑。</view>
+      </view>
+      <view class="mini-badge">干预链路</view>
+    </view>
+    <view class="strategy-list">
+      <view class="strategy-item">
+        <view class="strategy-index">01</view>
+        <view class="strategy-content">
+          <view class="strategy-title">确认联动对象</view>
+          <view class="helper-text">{{guardianCount ? ('当前已配置 ' + guardianCount + ' 位监护人，可承接风险事件通知。') : '等待新增监护人后建立联动关系。'}}</view>
+        </view>
+      </view>
+      <view class="strategy-item">
+        <view class="strategy-index">02</view>
+        <view class="strategy-content">
+          <view class="strategy-title">调整通知范围</view>
+          <view class="helper-text">{{guardians.length ? '支持按高风险优先或全量风险两种模式调整通知强度。' : '待配置监护人后即可切换通知级别。'}}</view>
+        </view>
+      </view>
+      <view class="strategy-item">
+        <view class="strategy-index">03</view>
+        <view class="strategy-content">
+          <view class="strategy-title">留痕复盘通知</view>
+          <view class="helper-text">{{notificationCount ? '当前已有通知留痕，可继续用于复盘发送状态与干预效果。' : '通知触发后会在此页沉淀时间线留痕。'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="panel error-panel">
+    <view class="error-text">{{errorMessage}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel empty-text">正在加载监护数据...</view>
+  <view wx:elif="{{!guardians.length && !notifications.length}}" class="panel empty-text">暂无监护人与通知记录，可先从 Web 端或移动端配置。</view>
+  <view wx:else>
+    <view class="panel" wx:if="{{guardians.length}}">
+      <view class="panel-header">
+        <view>
+          <view class="section-title">监护人列表</view>
+          <view class="action-hint">支持按通知级别调整联动范围。</view>
+        </view>
+        <view class="mini-badge">关系配置</view>
+      </view>
+      <view wx:for="{{guardians}}" wx:key="id" class="guardian-item">
+        <view class="guardian-top">
+          <view>
+            <view class="guardian-name">{{item.name}}</view>
+            <view class="guardian-meta">电话：{{item.phone}}</view>
+          </view>
+          <view class="status-tag">{{guardianLevelLabelMap[item.level] || item.level}}</view>
+        </view>
+        <view class="guardian-meta">通知级别：{{guardianLevelLabelMap[item.level] || item.level}}</view>
+        <view class="guardian-tip">{{item.level === 'all' ? '接收所有风险级别通知' : '仅处理高风险联动通知'}}</view>
+        <view class="guardian-story-block">
+          <view class="guardian-story-title">当前干预说明</view>
+          <view class="helper-text">{{item.level === 'all' ? '该监护人将承接更广泛的预警提醒，适合重点守护对象。' : '该监护人当前聚焦高风险事件，适合降低低风险通知干扰。'}}</view>
+        </view>
+        <view class="action-row">
+          <button
+            class="mini-btn"
+            data-id="{{item.id}}"
+            data-name="{{item.name}}"
+            data-level="{{item.level}}"
+            bindtap="handleAdjustGuardianLevel"
+          >
+            {{item.level === 'all' ? '切换为仅高风险' : '调整为所有风险'}}
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel" wx:if="{{!guardians.length && notifications.length}}">
+      <view class="empty-text">已有通知记录，但暂无监护人列表数据。</view>
+    </view>
+
+    <view class="panel" wx:if="{{notifications.length}}">
+      <view class="panel-header">
+        <view>
+          <view class="section-title">通知时间线</view>
+          <view class="action-hint">展示最近触发的监护通知留痕。</view>
+        </view>
+        <view class="mini-badge">留痕复盘</view>
+      </view>
+      <view wx:for="{{notifications}}" wx:key="index" class="notification-item">
+        <view class="notification-top">
+          <text class="notification-time">{{item.time}}</text>
+          <text class="status-badge notification-status-{{item.status}}">{{notificationStatusLabelMap[item.status] || item.status}}</text>
+        </view>
+        <view class="guardian-meta">监护人：{{item.guardian_name}}</view>
+        <view class="notification-message">{{item.message}}</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,165 @@
+{
+  "test_cases": [
+    {
+      "id": 1,
+      "type": "fraud",
+      "category": "刷单",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 2,
+      "type": "fraud",
+      "category": "投资",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 3,
+      "type": "fraud",
+      "category": "公检法",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 4,
+      "type": "fraud",
+      "category": "征信",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 5,
+      "type": "fraud",
+      "category": "客服",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 6,
+      "type": "fraud",
+      "category": "贷款",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 7,
+      "type": "fraud",
+      "category": "杀猪盘",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 8,
+      "type": "fraud",
+      "category": "游戏",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 9,
+      "type": "fraud",
+      "category": "中奖",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 10,
+      "type": "fraud",
+      "category": "熟人",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "high"
+    },
+    {
+      "id": 11,
+      "type": "normal",
+      "category": "工作",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 12,
+      "type": "normal",
+      "category": "购物",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 13,
+      "type": "normal",
+      "category": "社交",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 14,
+      "type": "normal",
+      "category": "通知",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 15,
+      "type": "normal",
+      "category": "客服",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 16,
+      "type": "normal",
+      "category": "咨询",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 17,
+      "type": "normal",
+      "category": "提醒",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 18,
+      "type": "normal",
+      "category": "邀请",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 19,
+      "type": "normal",
+      "category": "问候",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    },
+    {
+      "id": 20,
+      "type": "normal",
+      "category": "通知",
+      "modality": "text",
+      "content": "test",
+      "expected_risk": "low"
+    }
+  ],
+  "total": 20
+}

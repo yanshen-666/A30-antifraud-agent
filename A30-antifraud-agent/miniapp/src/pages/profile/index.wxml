@@ -1,0 +1,267 @@
+<view class="page">
+  <view class="account-hero hero-card-profile {{currentProfile ? 'hero-low' : account ? 'hero-medium' : 'hero-idle'}}">
+    <view class="account-hero-top">
+      <view>
+        <view class="hero-eyebrow">个性化防护中心</view>
+        <view class="hero-title">{{account ? account.display_name : '欢迎使用 A30 反诈助手'}}</view>
+        <view class="hero-desc">{{profileStory}}</view>
+      </view>
+      <view class="avatar-badge">{{accountDisplayName ? accountDisplayName.slice(0, 1) : '我'}}</view>
+    </view>
+    <view class="hero-status-row">
+      <view class="hero-status-pill">{{account ? (account.auth_provider === 'wechat' ? '微信登录' : '游客登录') : '未登录'}}</view>
+      <view class="hero-status-pill hero-status-phone">{{account && account.phone_masked ? account.phone_masked : '未绑定手机号'}}</view>
+      <view class="hero-status-pill hero-status-profile">{{profileStatusText}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{connectionErrorMessage}}" class="panel connection-panel">
+    <view class="section-title">连接异常</view>
+    <view class="helper-text">{{connectionErrorMessage}}</view>
+    <view class="helper-text">请确认后端已启动、当前地址可访问，并检查是否切换了 Wi‑Fi 或热点。</view>
+  </view>
+
+  <view wx:if="{{actionMessage}}" class="panel success-panel">
+    <view class="success-text">{{actionMessage}}</view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="panel error-panel">
+    <view class="error-text">{{errorMessage}}</view>
+  </view>
+
+  <view class="panel quick-action-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">账号快捷操作</view>
+        <view class="action-hint">优先从这里完成登录、手机号绑定和账号资料维护。</view>
+      </view>
+      <view class="mini-badge">账号中心</view>
+    </view>
+    <view class="primary-action-grid">
+      <button class="primary-btn" loading="{{loading}}" bindtap="loginWithWechat">微信登录</button>
+      <button class="secondary-btn action-btn" loading="{{loading}}" bindtap="loginAsGuest">游客登录</button>
+    </view>
+    <view class="secondary-action-grid">
+      <button class="ghost-btn action-btn" loading="{{loading}}" open-type="getPhoneNumber" bindgetphonenumber="bindWechatPhone">绑定手机号</button>
+      <button class="ghost-btn action-btn" loading="{{loading}}" bindtap="saveAccount">保存账号</button>
+    </view>
+  </view>
+
+  <view class="panel account-form-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">账号资料</view>
+        <view class="action-hint">维护昵称、头像等基础资料，支撑小程序端账号展示。</view>
+      </view>
+      <view class="mini-badge">资料维护</view>
+    </view>
+    <view class="form-label">昵称</view>
+    <input class="form-input" placeholder="请输入账号昵称" value="{{accountDisplayName}}" data-field="accountDisplayName" bindinput="handleAccountInput" />
+    <view class="form-label">头像地址</view>
+    <input class="form-input" placeholder="请输入头像地址（可选）" value="{{accountAvatarUrl}}" data-field="accountAvatarUrl" bindinput="handleAccountInput" />
+    <view wx:if="{{account}}" class="account-meta-card">
+      <view class="meta-row">
+        <text class="meta-label">当前账号</text>
+        <text class="meta-value">{{account.display_name}}</text>
+      </view>
+      <view class="meta-row">
+        <text class="meta-label">登录方式</text>
+        <text class="meta-value">{{account.auth_provider === 'wechat' ? '微信登录' : '游客登录'}}</text>
+      </view>
+      <view class="meta-row">
+        <text class="meta-label">手机号</text>
+        <text class="meta-value">{{account.phone_masked || '未绑定'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{contextMessage}}" class="panel context-panel">
+    <view class="section-title">风险上下文</view>
+    <view class="helper-text">{{contextMessage}}</view>
+  </view>
+
+  <view wx:if="{{linkedActionMessage}}" class="panel linked-panel">
+    <view class="section-title">来自历史页的联动</view>
+    <view class="helper-text">{{linkedActionMessage}}</view>
+  </view>
+
+  <view wx:if="{{suggestedActionTitle}}" class="panel suggestion-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">建议动作</view>
+        <view class="suggestion-title">{{suggestedActionTitle}}</view>
+      </view>
+      <view class="mini-badge">优先处理</view>
+    </view>
+    <view class="helper-text">{{suggestedActionDescription}}</view>
+    <view class="action-row">
+      <button class="secondary-btn" loading="{{loading}}" bindtap="handleSuggestedAction">{{suggestedActionButtonText}}</button>
+    </view>
+  </view>
+
+  <view class="panel profile-overview-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">反诈画像管理</view>
+        <view class="summary-desc">已收录 {{profileCount}} 份画像，可用于切换不同人群的防护策略展示。</view>
+      </view>
+      <button class="ghost-btn small-action-btn" bindtap="toggleCreateForm">{{showCreateForm ? '收起表单' : '新建画像'}}</button>
+    </view>
+    <view class="summary-grid profile-summary-grid">
+      <view class="summary-item">
+        <view class="summary-value">{{profileCount}}</view>
+        <view class="summary-label">画像总数</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{profileStatusText}}</view>
+        <view class="summary-label">当前状态</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{currentProfile ? (ageGroupLabelMap[currentProfile.age_group] || currentProfile.age_group) : '待识别'}}</view>
+        <view class="summary-label">当前模板</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{topRiskTag}}</view>
+        <view class="summary-label">重点风险</view>
+      </view>
+    </view>
+    <view class="secondary-action-grid compact-grid">
+      <button class="ghost-btn action-btn" loading="{{loading}}" bindtap="loadProfiles">刷新画像</button>
+    </view>
+  </view>
+
+  <view class="panel profile-strategy-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">画像策略说明</view>
+        <view class="action-hint">把画像页从基础配置升级成可讲解的个性化防护面板，但不改动现有管理逻辑。</view>
+      </view>
+      <view class="mini-badge">策略链路</view>
+    </view>
+    <view class="strategy-list">
+      <view class="strategy-item">
+        <view class="strategy-index">01</view>
+        <view class="strategy-content">
+          <view class="strategy-title">识别人群标签</view>
+          <view class="helper-text">{{currentProfile ? ('当前模板已识别为 ' + (ageGroupLabelMap[currentProfile.age_group] || currentProfile.age_group) + ' / ' + (occupationLabelMap[currentProfile.occupation] || currentProfile.occupation)) : '等待启用画像模板后识别人群标签。'}}</view>
+        </view>
+      </view>
+      <view class="strategy-item">
+        <view class="strategy-index">02</view>
+        <view class="strategy-content">
+          <view class="strategy-title">调整提醒敏感度</view>
+          <view class="helper-text">{{currentProfile ? ('当前按 ' + (riskPreferenceLabelMap[currentProfile.risk_preference] || currentProfile.risk_preference) + ' 策略输出提醒与干预建议。') : '等待风险偏好配置后自动调节敏感度。'}}</view>
+        </view>
+      </view>
+      <view class="strategy-item">
+        <view class="strategy-index">03</view>
+        <view class="strategy-content">
+          <view class="strategy-title">联动后续防护</view>
+          <view class="helper-text">识别结果可继续承接到检测、报告与监护联动流程。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showCreateForm}}" class="panel form-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">新建反诈画像</view>
+        <view class="action-hint">通过年龄段、职业和风险偏好构建个性化防护模板。</view>
+      </view>
+      <view class="mini-badge">模板创建</view>
+    </view>
+    <input class="form-input" placeholder="请输入画像名称" value="{{formName}}" data-field="name" bindinput="handleCreateInput" />
+    <picker mode="selector" range="{{['student','adult','elder']}}" value="{{formAgeGroup === 'student' ? 0 : formAgeGroup === 'elder' ? 2 : 1}}" data-field="age_group" bindchange="handleCreateInput">
+      <view class="form-picker">年龄段：{{ageGroupLabelMap[formAgeGroup] || formAgeGroup}}</view>
+    </picker>
+    <picker mode="selector" range="{{['student','office','retired','freelance','business']}}" value="{{formOccupation === 'student' ? 0 : formOccupation === 'retired' ? 2 : formOccupation === 'freelance' ? 3 : formOccupation === 'business' ? 4 : 1}}" data-field="occupation" bindchange="handleCreateInput">
+      <view class="form-picker">职业：{{occupationLabelMap[formOccupation] || formOccupation}}</view>
+    </picker>
+    <picker mode="selector" range="{{['low','medium','high']}}" value="{{formRiskPreference === 'low' ? 0 : formRiskPreference === 'high' ? 2 : 1}}" data-field="risk_preference" bindchange="handleCreateInput">
+      <view class="form-picker">风险偏好：{{riskPreferenceLabelMap[formRiskPreference] || formRiskPreference}}</view>
+    </picker>
+    <view class="action-row">
+      <button class="secondary-btn" loading="{{loading}}" bindtap="submitCreateProfile">保存画像</button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel empty-text">正在同步个人中心数据...</view>
+  <view wx:elif="{{!currentProfile && !profiles.length}}" class="panel empty-text">暂无反诈画像数据，可先创建一份画像。</view>
+  <view wx:else>
+    <view class="panel" wx:if="{{currentProfile}}">
+      <view class="panel-header">
+        <view>
+          <view class="section-title">当前生效画像</view>
+          <view class="action-hint">展示当前模板如何影响系统的个性化防护策略。</view>
+        </view>
+        <view class="mini-badge">当前画像</view>
+      </view>
+      <view class="profile-card highlight-profile-card">
+        <view class="profile-top">
+          <view class="profile-name">{{currentProfile.name}}</view>
+          <view class="status-tag">当前</view>
+        </view>
+        <view class="profile-tag-list">
+          <text class="info-tag age-tag">{{ageGroupLabelMap[currentProfile.age_group] || currentProfile.age_group}}</text>
+          <text class="info-tag occupation-tag">{{occupationLabelMap[currentProfile.occupation] || currentProfile.occupation}}</text>
+          <text class="info-tag risk-tag">{{riskPreferenceLabelMap[currentProfile.risk_preference] || currentProfile.risk_preference}}</text>
+        </view>
+        <view class="profile-story-block">
+          <view class="profile-story-title">当前策略摘要</view>
+          <view class="helper-text">{{currentProfile.age_group === 'student' ? '系统将更关注兼职刷单、游戏交易和社交诱导等高关联诈骗场景。' : currentProfile.age_group === 'elder' ? '系统将更关注熟人冒充、客服退款和保健投资等高敏风险场景。' : '系统当前采用更均衡的识别方式，适合通用人群展示。'}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel" wx:if="{{!currentProfile && profiles.length}}">
+      <view class="empty-text">当前暂无生效画像，可从下方画像列表中切换一份设为当前。</view>
+    </view>
+
+    <view class="panel" wx:if="{{profiles.length}}">
+      <view class="panel-header">
+        <view>
+          <view class="section-title">画像列表</view>
+          <view class="action-hint">支持切换当前画像或删除未生效模板。</view>
+        </view>
+        <view class="mini-badge">模板列表</view>
+      </view>
+      <view wx:for="{{profiles}}" wx:key="id" class="profile-item">
+        <view class="profile-top">
+          <view class="profile-name">{{item.name}}</view>
+          <view wx:if="{{currentProfile && currentProfile.id === item.id}}" class="status-tag">当前</view>
+        </view>
+        <view class="profile-tag-list">
+          <text class="info-tag age-tag">{{ageGroupLabelMap[item.age_group] || item.age_group}}</text>
+          <text class="info-tag occupation-tag">{{occupationLabelMap[item.occupation] || item.occupation}}</text>
+          <text class="info-tag risk-tag">{{riskPreferenceLabelMap[item.risk_preference] || item.risk_preference}}</text>
+        </view>
+        <view class="profile-story-block compact-story-block">
+          <view class="helper-text">{{item.age_group === 'student' ? '适合展示学生人群的高敏识别策略。' : item.age_group === 'elder' ? '适合展示老年人群的重点守护与提醒强化。' : '适合展示通用人群下的平衡识别能力。'}}</view>
+        </view>
+        <view class="action-row profile-action-row">
+          <button
+            class="mini-btn"
+            loading="{{loading}}"
+            disabled="{{currentProfile && currentProfile.id === item.id}}"
+            data-id="{{item.id}}"
+            data-name="{{item.name}}"
+            bindtap="handleSwitchProfile"
+          >
+            {{currentProfile && currentProfile.id === item.id ? '当前画像' : '切换为当前'}}
+          </button>
+          <button
+            class="mini-btn danger-btn"
+            loading="{{loading}}"
+            disabled="{{currentProfile && currentProfile.id === item.id}}"
+            data-id="{{item.id}}"
+            data-name="{{item.name}}"
+            bindtap="handleDeleteProfile"
+          >
+            {{currentProfile && currentProfile.id === item.id ? '当前画像不可删' : '删除画像'}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,301 @@
+[
+  {
+    "id": 2,
+    "title": "刷单返利诈骗",
+    "type": "刷单返利",
+    "keywords": [
+      "刷单",
+      "返利",
+      "佣金",
+      "垫付",
+      "任务",
+      "兼职"
+    ],
+    "features": "以高额返利为诱饵，要求垫付资金完成刷单任务",
+    "description": "诈骗分子以兼职刷单、高额返利为诱饵，前几单小额返利，后续要求大额垫付，最终卷款跑路。"
+  },
+  {
+    "id": 3,
+    "title": "虚假投资理财诈骗",
+    "type": "虚假投资理财",
+    "keywords": [
+      "投资",
+      "理财",
+      "高收益",
+      "稳赚",
+      "内幕",
+      "股票",
+      "期货",
+      "虚拟货币"
+    ],
+    "features": "承诺高收益低风险，诱导投资虚假平台",
+    "description": "诈骗分子通过社交平台推荐投资项目，承诺高收益，诱导受害人在虚假平台投资，最终无法提现。"
+  },
+  {
+    "id": 4,
+    "title": "冒充客服退款诈骗",
+    "type": "冒充客服",
+    "keywords": [
+      "客服",
+      "退款",
+      "赔付",
+      "质量问题",
+      "订单异常",
+      "双倍赔偿"
+    ],
+    "features": "冒充电商客服，以退款为由索要验证码或转账",
+    "description": "诈骗分子冒充电商客服，声称商品有质量问题需要退款，诱导受害人提供验证码或转账。"
+  },
+  {
+    "id": 5,
+    "title": "虚假征信修复诈骗",
+    "type": "虚假征信修复",
+    "keywords": [
+      "征信",
+      "修复",
+      "不良记录",
+      "校园贷",
+      "注销",
+      "影响贷款"
+    ],
+    "features": "声称可以修复征信记录，要求支付费用或提供个人信息",
+    "description": "诈骗分子声称可以修复征信不良记录或注销校园贷账户，要求支付费用或提供银行卡信息。"
+  },
+  {
+    "title": "虚假客服退款诈骗",
+    "type": "虚假客服诈骗",
+    "keywords": [
+      "客服",
+      "退款",
+      "订单异常",
+      "添加QQ",
+      "添加微信",
+      "质量问题",
+      "赔偿",
+      "验证",
+      "操作"
+    ],
+    "features": "聊天截图格式、自称淘宝/京东客服、声称订单异常需要退款、要求添加QQ/微信私聊、引导进行转账或验证操作",
+    "description": "冒充电商平台客服，以订单异常为由要求添加私人联系方式进行退款操作的诈骗"
+  },
+  {
+    "title": "测试诈骗案例",
+    "type": "刷单返利",
+    "keywords": [
+      "刷单",
+      "返利"
+    ],
+    "features": "先垫付后返利",
+    "description": "用于测试的案例",
+    "id": 6
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 7
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 8
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 9
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 10
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 11
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 12
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 13
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 14
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 15
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 16
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 17
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 18
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 19
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 20
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 21
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 22
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 23
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 24
+  },
+  {
+    "title": "Query案例",
+    "type": "测试类型",
+    "keywords": [
+      "关键词1",
+      "关键词2"
+    ],
+    "features": "特征描述",
+    "description": "query 创建案例",
+    "id": 25
+  }
+]

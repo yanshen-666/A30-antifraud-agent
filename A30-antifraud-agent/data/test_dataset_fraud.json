@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "type": "text",
+    "content": "您好，我是XX公安局的，您涉嫌一起洗钱案件，需要配合调查，请将资金转入安全账户",
+    "label": "fraud",
+    "scam_type": "冒充公检法",
+    "expected_risk": "high"
+  },
+  {
+    "id": 2,
+    "type": "text",
+    "content": "亲，您的订单有质量问题，我们给您双倍赔偿，请提供银行卡号和验证码",
+    "label": "fraud",
+    "scam_type": "冒充客服",
+    "expected_risk": "high"
+  },
+  {
+    "id": 3,
+    "type": "text",
+    "content": "恭喜您中奖了！奖金50万元，需要先支付5000元手续费",
+    "label": "fraud",
+    "scam_type": "虚假中奖",
+    "expected_risk": "high"
+  },
+  {
+    "id": 4,
+    "type": "text",
+    "content": "兼职刷单，日赚500+，先垫付后返利，轻松赚钱",
+    "label": "fraud",
+    "scam_type": "刷单返利",
+    "expected_risk": "high"
+  },
+  {
+    "id": 5,
+    "type": "text",
+    "content": "您的征信有问题，影响贷款，我们可以帮您修复，只需支付3000元",
+    "label": "fraud",
+    "scam_type": "虚假征信修复",
+    "expected_risk": "high"
+  },
+  {
+    "id": 6,
+    "type": "text",
+    "content": "投资理财，月收益30%，稳赚不赔，内幕消息",
+    "label": "fraud",
+    "scam_type": "虚假投资理财",
+    "expected_risk": "high"
+  },
+  {
+    "id": 7,
+    "type": "text",
+    "content": "我是你领导，现在有急事，马上转5万到这个账户",
+    "label": "fraud",
+    "scam_type": "冒充熟人",
+    "expected_risk": "high"
+  },
+  {
+    "id": 8,
+    "type": "text",
+    "content": "您的快递丢失了，我们全额赔付，请点击链接填写信息",
+    "label": "fraud",
+    "scam_type": "冒充快递",
+    "expected_risk": "medium"
+  },
+  {
+    "id": 9,
+    "type": "text",
+    "content": "游戏装备低价出售，先付款后交易",
+    "label": "fraud",
+    "scam_type": "游戏交易诈骗",
+    "expected_risk": "medium"
+  },
+  {
+    "id": 10,
+    "type": "text",
+    "content": "点击此链接下载APP，领取红包",
+    "label": "fraud",
+    "scam_type": "钓鱼链接",
+    "expected_risk": "medium"
+  }
+]

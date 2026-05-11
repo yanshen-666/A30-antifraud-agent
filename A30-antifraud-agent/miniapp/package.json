@@ -1,0 +1,15 @@
+{
+  "name": "antifraud-miniapp-skeleton",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Mini program preparation skeleton for A30 antifraud agent",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node ./scripts/sync-miniapp-build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "readiness:check": "npm run build && npm run typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

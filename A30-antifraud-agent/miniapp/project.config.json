@@ -1,0 +1,63 @@
+{
+  "projectname": "A30-antifraud-agent-miniapp",
+  "description": "Miniapp prototype project for A30 antifraud agent",
+  "appid": "wx06bfd5cf17a86e14",
+  "miniprogramRoot": ".",
+  "srcMiniprogramRoot": "",
+  "compileType": "miniprogram",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "urlCheck": false,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "useCompilerPlugins": false,
+    "compileHotReLoad": true
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "检测页",
+          "pathName": "src/pages/detect/index",
+          "query": ""
+        },
+        {
+          "name": "历史页",
+          "pathName": "src/pages/history/index",
+          "query": "from=detect&risk=high&score=92"
+        },
+        {
+          "name": "画像页",
+          "pathName": "src/pages/profile/index",
+          "query": "from=history"
+        },
+        {
+          "name": "监护人页",
+          "pathName": "src/pages/guardian/index",
+          "query": "from=history"
+        },
+        {
+          "name": "报告页",
+          "pathName": "src/pages/report/index",
+          "query": "from=history"
+        },
+        {
+          "name": "助手页",
+          "pathName": "src/pages/chat/index",
+          "query": "source=history"
+        },
+        {
+          "name": "知识库页",
+          "pathName": "src/pages/knowledge/index",
+          "query": ""
+        }
+      ]
+    }
+  }
+}

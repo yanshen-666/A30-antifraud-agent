@@ -1,0 +1,97 @@
+<view class="page">
+  <view class="hero-card hero-card-knowledge {{totalCases > 0 ? 'hero-low' : loading ? 'hero-medium' : 'hero-idle'}}">
+    <view class="hero-topline">知识进化中心</view>
+    <view class="hero-title">反诈知识库 / 深色控制台总览</view>
+    <view class="hero-desc">围绕案例规模、来源结构与知识支撑能力展示当前知识沉淀情况，让知识页更像控制中心里的“案例与检索支撑面板”。</view>
+    <view class="hero-status-row">
+      <view class="status-pill {{totalCases > 0 ? 'status-low' : loading ? 'status-medium' : 'status-idle'}}">
+        {{totalCases > 0 ? '知识库统计已接入' : loading ? '正在同步知识库统计' : '等待获取知识库数据'}}
+      </view>
+      <view class="hero-mini-meta">{{latestUpdateText}}</view>
+    </view>
+  </view>
+
+  <view class="panel action-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">联动操作</view>
+        <view class="action-hint">刷新知识统计后，可继续在检测或报告页面说明系统具备案例检索与知识支撑能力。</view>
+      </view>
+      <view class="mini-badge">知识联动</view>
+    </view>
+    <view class="action-row">
+      <button class="ghost-btn nav-btn" loading="{{loading}}" bindtap="loadStats">刷新统计</button>
+    </view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="panel error-panel">
+    <view class="section-title">加载异常</view>
+    <view class="error-text">{{errorMessage}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel loading-panel">
+    <view class="section-title">知识库同步中</view>
+    <view class="helper-text">正在加载知识库统计，请稍候查看案例规模与来源分布。</view>
+  </view>
+
+  <view wx:if="{{!loading}}" class="kpi-grid">
+    <view class="kpi-card kpi-primary">
+      <view class="kpi-label">知识库案例总数</view>
+      <view class="kpi-value">{{totalCases}}</view>
+      <view class="kpi-meta">统一承接案例沉淀与检索支撑</view>
+    </view>
+    <view class="kpi-card kpi-success">
+      <view class="kpi-label">原始案例</view>
+      <view class="kpi-value">{{originalCases}}</view>
+      <view class="kpi-meta">基础样本沉淀规模</view>
+    </view>
+    <view class="kpi-card kpi-warning">
+      <view class="kpi-label">真实案例（搜狗）</view>
+      <view class="kpi-value">{{sogouCases}}</view>
+      <view class="kpi-meta">外部真实案例补充</view>
+    </view>
+    <view wx:for="{{contributionCards}}" wx:key="label" class="kpi-card kpi-{{item.tone}}">
+      <view class="kpi-label">{{item.label}}</view>
+      <view class="kpi-value">{{item.value}}</view>
+      <view class="kpi-meta">{{item.meta}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading}}" class="panel insight-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">知识库解读</view>
+        <view class="action-hint">从知识沉淀、真实样本与检测联动三个角度说明知识中心的价值。</view>
+      </view>
+      <view class="mini-badge">支撑说明</view>
+    </view>
+    <view class="flow-list">
+      <view class="flow-item">
+        <view class="flow-dot flow-dot-primary"></view>
+        <view class="flow-content">
+          <view class="flow-title">案例沉淀</view>
+          <view class="helper-text">当前知识库累计 {{totalCases}} 条案例，可用于持续扩展诈骗类型覆盖范围。</view>
+        </view>
+      </view>
+      <view class="flow-item">
+        <view class="flow-dot flow-dot-success"></view>
+        <view class="flow-content">
+          <view class="flow-title">知识整理</view>
+          <view class="helper-text">其中原始案例 {{originalCases}} 条，用于构建基础知识样本与整理来源。</view>
+        </view>
+      </view>
+      <view class="flow-item">
+        <view class="flow-dot flow-dot-warning"></view>
+        <view class="flow-content">
+          <view class="flow-title">真实支撑</view>
+          <view class="helper-text">搜狗真实案例 {{sogouCases}} 条，可用于相似案例解释与可信度说明。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading}}" class="panel detail-panel">
+    <view class="section-title">页面定位</view>
+    <view class="helper-text">知识库页聚焦“检测识别—知识校验—策略沉淀”的闭环表达，适合作为检测页与报告页背后的案例支撑说明面板。</view>
+  </view>
+</view>

@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "title": "冒充客服退款诈骗",
+    "type": "chat",
+    "description": "诈骗分子冒充电商客服，声称订单异常需要退款，引导添加QQ或微信私聊",
+    "keywords": [
+      "客服",
+      "退款",
+      "订单异常",
+      "添加QQ",
+      "添加微信"
+    ],
+    "risk_indicators": [
+      "要求添加私人联系方式",
+      "声称订单问题",
+      "要求提供验证码"
+    ],
+    "example_text": "您好，您的订单出现异常，需要办理退款，请添加客服QQ：123456789",
+    "created_at": "2026-04-07T12:31:30.764564"
+  },
+  {
+    "id": 2,
+    "title": "虚假投资理财诈骗",
+    "type": "investment",
+    "description": "展示虚假高收益截图，诱导投资理财平台",
+    "keywords": [
+      "收益",
+      "盈利",
+      "投资",
+      "理财",
+      "回报率"
+    ],
+    "risk_indicators": [
+      "超高收益率",
+      "保本保息承诺",
+      "内部消息"
+    ],
+    "example_text": "今日收益+3580元，月收益率35%，稳赚不赔",
+    "created_at": "2026-04-07T12:31:30.764571"
+  },
+  {
+    "id": 3,
+    "title": "冒充公检法诈骗",
+    "type": "official",
+    "description": "伪造公安、检察院通知，威胁涉嫌犯罪",
+    "keywords": [
+      "公安局",
+      "检察院",
+      "涉嫌",
+      "冻结",
+      "通缉"
+    ],
+    "risk_indicators": [
+      "威胁涉嫌犯罪",
+      "要求转账到安全账户",
+      "不得告诉他人"
+    ],
+    "example_text": "您涉嫌洗钱案件，请立即将资金转入安全账户配合调查",
+    "created_at": "2026-04-07T12:31:30.764572"
+  },
+  {
+    "title": "测试图片案例",
+    "type": "虚假页面",
+    "description": "测试图片案例描述",
+    "keywords": [
+      "转账",
+      "验证码"
+    ],
+    "risk_indicators": [
+      "诱导输入",
+      "伪造界面"
+    ],
+    "example_text": "这是示例文本",
+    "id": 4,
+    "created_at": "2026-04-07T12:31:34.614306"
+  },
+  {
+    "title": "Query图片案例",
+    "type": "fake-page",
+    "description": "query 模式图片案例",
+    "keywords": [
+      "按钮",
+      "转账"
+    ],
+    "risk_indicators": [
+      "伪造UI",
+      "诱导输入"
+    ],
+    "example_text": "example text",
+    "id": 5,
+    "created_at": "2026-04-07T12:31:34.621865"
+  },
+  {
+    "title": "测试图片案例",
+    "type": "虚假页面",
+    "description": "测试图片案例描述",
+    "keywords": [
+      "转账",
+      "验证码"
+    ],
+    "risk_indicators": [
+      "诱导输入",
+      "伪造界面"
+    ],
+    "example_text": "这是示例文本",
+    "id": 6,
+    "created_at": "2026-04-07T12:32:47.525614"
+  },
+  {
+    "title": "Query图片案例",
+    "type": "fake-page",
+    "description": "query 模式图片案例",
+    "keywords": [
+      "按钮",
+      "转账"
+    ],
+    "risk_indicators": [
+      "伪造UI",
+      "诱导输入"
+    ],
+    "example_text": "example text",
+    "id": 7,
+    "created_at": "2026-04-07T12:32:47.531019"
+  }
+]

@@ -1,0 +1,156 @@
+<view class="page">
+  <view class="hero-card hero-card-report {{summary ? 'hero-' + risk : reportGeneratedAt ? 'hero-medium' : 'hero-idle'}}">
+    <view class="hero-topline">正式输出中心</view>
+    <view class="hero-title">{{reportHeroTitle}}</view>
+    <view class="hero-desc">{{reportHeroDesc}}</view>
+    <view class="hero-status-row">
+      <view class="status-pill {{summary ? 'status-' + risk : reportGeneratedAt ? 'status-medium' : 'status-idle'}}">
+        {{reportStatusText}}
+      </view>
+      <view class="hero-mini-meta">{{contextMessage || exportReadyText}}</view>
+    </view>
+  </view>
+
+  <view class="panel action-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">联动操作</view>
+        <view class="action-hint">可先复制报告摘要或使用右上角分享，再继续跳转历史、画像与监护页面。</view>
+      </view>
+      <view class="mini-badge">报告流转</view>
+    </view>
+    <view class="action-row nav-row">
+      <button class="ghost-btn nav-btn" bindtap="handleExport">复制摘要</button>
+      <button class="ghost-btn nav-btn" bindtap="handleShare">分享指引</button>
+      <button class="ghost-btn nav-btn" bindtap="goToHistory">查看历史</button>
+      <button class="ghost-btn nav-btn" bindtap="goToProfile">查看画像</button>
+      <button class="ghost-btn nav-btn" bindtap="goToGuardian">查看监护</button>
+    </view>
+    <view wx:if="{{actionMessage}}" class="success-panel feedback-panel">
+      <view class="success-text">{{actionMessage}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{contextMessage}}" class="panel context-panel">
+    <view class="section-title">来源上下文</view>
+    <view class="helper-text">{{contextMessage}}</view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="panel error-panel">
+    <view class="error-text">{{errorMessage}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel empty-text">正在加载报告数据...</view>
+
+  <view wx:if="{{recommendation && summary}}" class="panel suggestion-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">建议摘要</view>
+        <view class="action-hint">用于快速展示当前报告的处置方向。</view>
+      </view>
+      <view class="mini-badge">处置建议</view>
+    </view>
+    <view class="helper-text">{{recommendation}}</view>
+  </view>
+
+  <view wx:if="{{!summary && !loading}}" class="panel empty-text">{{emptyMessage}}</view>
+
+  <view wx:if="{{summary}}" class="panel result-hero-panel">
+    <view class="result-hero risk-{{risk}}">
+      <view class="result-hero-top">
+        <view class="status-pill status-{{risk}}">{{riskLabelMap[risk] || risk || '未知'}}</view>
+        <view class="hero-score">风险分：{{score || '未提供'}}</view>
+      </view>
+      <view class="result-hero-title">{{disposition || '当前报告已生成正式结论'}}</view>
+      <view class="result-hero-desc">{{summary}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{summary}}" class="panel summary-panel">
+    <view class="summary-item">
+      <view class="summary-label">风险等级</view>
+      <view class="summary-value risk-{{risk}}">{{riskLabelMap[risk] || risk || '未知'}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">风险分</view>
+      <view class="summary-value">{{score || '未提供'}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">证据条数</view>
+      <view class="summary-value">{{evidenceCount}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">报告来源</view>
+      <view class="summary-value summary-text">{{sourceLabel || '待补充'}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">生成时间</view>
+      <view class="summary-value summary-text">{{generatedAt || reportGeneratedAt || '待补充'}}</view>
+    </view>
+    <view class="summary-item">
+      <view class="summary-label">导出状态</view>
+      <view class="summary-value summary-text">{{exportReadyText}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{summary}}" class="panel detail-panel">
+    <view class="section-title">报告元信息</view>
+    <view class="list-item">来源：{{sourceLabel || '待补充'}}</view>
+    <view class="list-item">生成时间：{{generatedAt || '待补充'}}</view>
+    <view class="list-item">处置结论：{{disposition || '待补充'}}</view>
+  </view>
+
+  <view wx:if="{{summary}}" class="panel detail-panel">
+    <view class="section-title">风险标签</view>
+    <view class="tag-list">
+      <text wx:for="{{riskTags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{summary}}" class="panel detail-panel">
+    <view class="section-title">证据与后续动作</view>
+    <view class="list-item">证据摘要：{{evidenceSummary || '待补充'}}</view>
+    <view class="list-item">建议动作：{{followUpAction || '待补充'}}</view>
+  </view>
+
+  <view wx:if="{{summary}}" class="panel detail-panel">
+    <view class="section-title">证据列表</view>
+    <view wx:for="{{evidenceList}}" wx:key="index" class="list-item">• {{item}}</view>
+  </view>
+
+  <view wx:if="{{summary}}" class="panel detail-panel">
+    <view class="section-title">建议列表</view>
+    <view wx:for="{{adviceList}}" wx:key="index" class="list-item">• {{item}}</view>
+  </view>
+
+  <view wx:if="{{summary}}" class="panel detail-panel">
+    <view class="section-title">报告内容</view>
+    <view class="report-summary">{{summary || '当前暂无报告摘要，可先从检测页或历史页进入。'}}</view>
+  </view>
+
+  <view wx:if="{{!loading && reportGeneratedAt}}" class="panel detail-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">统计报告</view>
+        <view class="action-hint">展示最近统计周期内的风险分布与事件概况。</view>
+      </view>
+      <view class="mini-badge">周期统计</view>
+    </view>
+    <view class="list-item">生成时间：{{reportGeneratedAt}}</view>
+    <view class="list-item">统计周期：{{reportPeriod}}</view>
+    <view class="list-item">总检测次数：{{totalCount}}</view>
+    <view class="list-item">高风险：{{highRiskCount}}</view>
+    <view class="list-item">中风险：{{mediumRiskCount}}</view>
+    <view class="list-item">低风险：{{lowRiskCount}}</view>
+  </view>
+
+  <view wx:if="{{!loading && scamTypeItems.length}}" class="panel detail-panel">
+    <view class="section-title">诈骗类型统计</view>
+    <view wx:for="{{scamTypeItems}}" wx:key="index" class="list-item">• {{item}}</view>
+  </view>
+
+  <view wx:if="{{!loading && timelineItems.length}}" class="panel detail-panel">
+    <view class="section-title">风险事件时间线</view>
+    <view wx:for="{{timelineItems}}" wx:key="index" class="list-item">• {{item}}</view>
+  </view>
+</view>

@@ -1,0 +1,158 @@
+<view class="page">
+  <view class="hero-card hero-card-chat {{currentSessionId ? 'hero-high' : sessions.length ? 'hero-low' : 'hero-idle'}}">
+    <view class="hero-topline">智能陪伴分析台</view>
+    <view class="hero-title">反诈助手 / 对话研判工作台</view>
+    <view class="hero-desc">承接多轮咨询、可疑文本研判与快速风险分析，让对话页也具备可展示、可讲解的产品级工作台质感。</view>
+    <view class="hero-status-row">
+      <view class="status-pill {{currentSessionId ? 'status-high' : sessions.length ? 'status-low' : 'status-idle'}}">{{currentSessionId ? '当前会话已接入' : sessions.length ? '已有历史会话' : '等待创建首个会话'}}</view>
+      <view class="hero-mini-meta">当前累计 {{sessions.length}} 个会话，已展示 {{messages.length}} 条消息，可继续咨询或发起快速分析。</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">快捷操作</view>
+        <view class="action-hint">可新建会话、刷新历史上下文，或直接围绕当前输入发起智能研判。</view>
+      </view>
+      <view class="mini-badge">工作流入口</view>
+    </view>
+    <view class="action-row">
+      <button class="ghost-btn" loading="{{loading}}" bindtap="createSession">新建会话</button>
+      <button class="ghost-btn" loading="{{loading}}" bindtap="loadSessions">刷新会话</button>
+    </view>
+    <view wx:if="{{actionMessage}}" class="panel success-panel feedback-panel">
+      <view class="success-text">{{actionMessage}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{sessionsError}}" class="panel error-panel">
+    <view class="error-text">{{sessionsError}}</view>
+  </view>
+
+  <view class="panel linked-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">对话策略说明</view>
+        <view class="action-hint">把对话页从基础聊天入口升级成可讲解的智能陪伴与研判面板，但不改动现有会话、消息与分析逻辑。</view>
+      </view>
+      <view class="mini-badge">对话链路</view>
+    </view>
+    <view class="strategy-list">
+      <view class="strategy-item">
+        <view class="strategy-index">01</view>
+        <view class="strategy-content">
+          <view class="strategy-title">维护上下文会话</view>
+          <view class="helper-text">{{sessions.length ? ('当前已沉淀 ' + sessions.length + ' 个历史会话，可用于持续追踪用户咨询与研判上下文。') : '等待创建会话后沉淀连续交流记录。'}}</view>
+        </view>
+      </view>
+      <view class="strategy-item">
+        <view class="strategy-index">02</view>
+        <view class="strategy-content">
+          <view class="strategy-title">承接多轮问答</view>
+          <view class="helper-text">{{messages.length ? ('当前会话已展示 ' + messages.length + ' 条消息，适合继续追问风险点、验证话术和补充细节。') : '等待输入消息后进入正式问答与分析流程。'}}</view>
+        </view>
+      </view>
+      <view class="strategy-item">
+        <view class="strategy-index">03</view>
+        <view class="strategy-content">
+          <view class="strategy-title">快速触发研判</view>
+          <view class="helper-text">输入短信、聊天记录或转账话术后，可直接发送给助手或通过快速分析生成更明确的风险结论。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel summary-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">会话概览</view>
+        <view class="action-hint">让当前对话承接状态更直观，便于展示会话规模、活跃状态与消息沉淀情况。</view>
+      </view>
+      <view class="mini-badge">状态总览</view>
+    </view>
+    <view class="summary-grid chat-summary-grid">
+      <view class="summary-item">
+        <view class="summary-value">{{sessions.length}}</view>
+        <view class="summary-label">会话数量</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{messages.length}}</view>
+        <view class="summary-label">消息条数</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{currentSessionId ? '已选中' : '未选中'}}</view>
+        <view class="summary-label">当前状态</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{loading ? '处理中' : '待操作'}}</view>
+        <view class="summary-label">交互节奏</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">会话列表</view>
+        <view class="action-hint">集中展示历史会话，便于快速切换不同咨询上下文。</view>
+      </view>
+      <view class="mini-badge">上下文切换</view>
+    </view>
+    <view wx:if="{{!sessions.length && !loading}}" class="empty-text">暂无会话，可先新建一个。</view>
+    <view
+      wx:for="{{sessions}}"
+      wx:key="id"
+      class="session-item {{currentSessionId === item.id ? 'session-item-active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="handleSessionTap"
+    >
+      <view class="session-top">
+        <view>
+          <view class="session-name">{{item.title}}</view>
+          <view class="session-time">{{item.updated_at || '刚刚更新'}}</view>
+        </view>
+        <text class="status-tag {{currentSessionId === item.id ? 'status-high' : 'status-idle'}}">{{currentSessionId === item.id ? '当前会话' : '历史会话'}}</text>
+      </view>
+      <view class="session-story-block">
+        <view class="session-story-title">会话说明</view>
+        <view class="helper-text">{{currentSessionId === item.id ? '当前会话已接入消息面板，可继续咨询、发送话术并触发快速分析。' : '点击后可切换至该历史会话，继续承接之前的咨询与分析上下文。'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">当前对话</view>
+        <view class="action-hint">展示助手与用户的多轮交流内容，并在同一工作台内继续发问或发起风险分析。</view>
+      </view>
+      <view class="mini-badge">消息面板</view>
+    </view>
+    <view wx:if="{{messagesError}}" class="error-text">{{messagesError}}</view>
+    <view wx:if="{{!messages.length && !loading}}" class="empty-text">输入可疑文案后，可以先咨询助手或快速分析。</view>
+    <view class="message-list">
+      <view
+        wx:for="{{messages}}"
+        wx:key="index"
+        class="message-item {{item.role === 'user' ? 'message-user' : 'message-assistant'}}"
+      >
+        <view class="message-role">{{item.role === 'user' ? '我' : '助手'}}</view>
+        <view>{{item.content}}</view>
+      </view>
+    </view>
+    <view class="composer">
+      <textarea
+        class="textarea"
+        placeholder="输入诈骗短信、聊天记录或你的问题"
+        value="{{inputText}}"
+        bindinput="handleInput"
+        maxlength="-1"
+      />
+      <view class="action-row">
+        <button class="secondary-btn" loading="{{loading}}" bindtap="sendMessage">发送消息</button>
+        <button class="secondary-btn" loading="{{loading}}" bindtap="quickAnalyze">快速分析</button>
+      </view>
+    </view>
+  </view>
+</view>

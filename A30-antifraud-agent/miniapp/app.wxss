@@ -1,0 +1,9 @@
+page {
+  background: #f5f7fb;
+  color: #1f2a44;
+  font-size: 28rpx;
+}
+
+button {
+  border-radius: 999rpx;
+}

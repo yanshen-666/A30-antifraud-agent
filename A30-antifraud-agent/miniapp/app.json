@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "src/pages/detect/index",
+    "src/pages/history/index",
+    "src/pages/profile/index",
+    "src/pages/guardian/index",
+    "src/pages/report/index",
+    "src/pages/chat/index",
+    "src/pages/knowledge/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fb",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#2563eb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "src/pages/detect/index",
+        "text": "检测"
+      },
+      {
+        "pagePath": "src/pages/history/index",
+        "text": "历史"
+      },
+      {
+        "pagePath": "src/pages/profile/index",
+        "text": "我的"
+      },
+      {
+        "pagePath": "src/pages/guardian/index",
+        "text": "监护"
+      },
+      {
+        "pagePath": "src/pages/chat/index",
+        "text": "助手"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

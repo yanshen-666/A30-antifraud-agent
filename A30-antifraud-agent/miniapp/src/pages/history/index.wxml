@@ -1,0 +1,140 @@
+<view class="page">
+  <view class="hero-card hero-card-history {{highRiskCount > 0 ? 'hero-high' : filteredItems.length ? 'hero-low' : 'hero-idle'}}">
+    <view class="hero-topline">风险追踪中心</view>
+    <view class="hero-title">风险事件 / 历史追踪工作台</view>
+    <view class="hero-desc">围绕历史检测结果构建“事件筛选 → 风险复核 → 报告生成 → 后续联动”的追踪视图，让小程序端也具备持续留档与闭环管理的展示能力。</view>
+    <view class="hero-status-row">
+      <view class="status-pill {{highRiskCount > 0 ? 'status-high' : filteredItems.length ? 'status-low' : 'status-idle'}}">
+        {{highRiskCount > 0 ? '存在待关注高风险事件' : filteredItems.length ? '历史事件持续可追踪' : '等待风险事件进入'}}
+      </view>
+      <view class="hero-mini-meta">{{contextMessage || '支持筛选历史记录、生成报告并联动画像与监护页'}}</view>
+    </view>
+  </view>
+
+  <view class="panel action-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">联动入口</view>
+        <view class="action-hint">可快速切换风险视图，并跳转画像、监护、报告或助手页继续处理。</view>
+      </view>
+      <view class="mini-badge">闭环联动</view>
+    </view>
+    <view class="action-row nav-row">
+      <button class="ghost-btn nav-btn" bindtap="navigateToProfile">前往画像页</button>
+      <button class="ghost-btn nav-btn" bindtap="navigateToGuardian">前往监护页</button>
+      <button class="ghost-btn nav-btn" bindtap="navigateToReport">查看报告</button>
+      <button class="ghost-btn nav-btn" bindtap="navigateToChat">助手对话</button>
+    </view>
+  </view>
+
+  <view wx:if="{{contextMessage}}" class="panel context-panel">
+    <view class="context-title">检测联动提示</view>
+    <view class="context-text">{{contextMessage}}</view>
+  </view>
+
+  <view wx:if="{{linkedActionMessage}}" class="panel linked-panel">
+    <view class="helper-text">{{linkedActionMessage}}</view>
+  </view>
+
+  <view wx:if="{{suggestedActionTitle}}" class="panel suggestion-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">建议动作</view>
+        <view class="suggestion-title">{{suggestedActionTitle}}</view>
+      </view>
+      <view class="mini-badge">优先处理</view>
+    </view>
+    <view class="helper-text">{{suggestedActionDescription}}</view>
+    <view class="action-row">
+      <button class="secondary-btn" bindtap="handleSuggestedAction">{{suggestedActionButtonText}}</button>
+    </view>
+    <view wx:if="{{actionMessage}}" class="panel error-panel feedback-panel">
+      <view class="error-text">{{actionMessage}}</view>
+    </view>
+    <view wx:if="{{successMessage}}" class="panel success-panel feedback-panel">
+      <view class="success-text">{{successMessage}}</view>
+    </view>
+  </view>
+
+  <view class="panel summary-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">筛选与追踪概览</view>
+        <view class="action-hint">按风险等级快速切换视图，承接后续复核与报告生成。</view>
+      </view>
+      <view class="mini-badge">统计概览</view>
+    </view>
+    <view class="summary-grid">
+      <view class="summary-item">
+        <view class="summary-value">{{totalCount}}</view>
+        <view class="summary-desc">累计事件</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value summary-high">{{highRiskCount}}</view>
+        <view class="summary-desc">高风险</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value summary-medium">{{mediumRiskCount}}</view>
+        <view class="summary-desc">中风险</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value summary-low">{{lowRiskCount}}</view>
+        <view class="summary-desc">低风险</view>
+      </view>
+    </view>
+    <view class="history-headline-card">
+      <view class="history-headline-label">当前视图</view>
+      <view class="history-headline-title">{{currentFilterLabel}}</view>
+      <view class="helper-text">{{headlineAction}}</view>
+    </view>
+    <view class="filter-row">
+      <button class="filter-btn {{activeRiskFilter === 'all' ? 'filter-btn-active' : ''}}" data-filter="all" bindtap="handleFilterChange">全部</button>
+      <button class="filter-btn {{activeRiskFilter === 'high' ? 'filter-btn-active filter-btn-high' : ''}}" data-filter="high" bindtap="handleFilterChange">高风险</button>
+      <button class="filter-btn {{activeRiskFilter === 'medium' ? 'filter-btn-active filter-btn-medium' : ''}}" data-filter="medium" bindtap="handleFilterChange">中风险</button>
+      <button class="filter-btn {{activeRiskFilter === 'low' ? 'filter-btn-active filter-btn-low' : ''}}" data-filter="low" bindtap="handleFilterChange">低风险</button>
+    </view>
+    <button class="ghost-btn refresh-btn" loading="{{loading}}" bindtap="loadHistory">刷新记录</button>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="panel error-panel">
+    <view class="section-title">状态提示</view>
+    <view class="error-text">{{errorMessage}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel empty-text">正在加载检测记录...</view>
+  <view wx:elif="{{!filteredItems.length}}" class="panel empty-text">当前筛选条件下暂无检测记录，可切换筛选或返回检测页生成结果。</view>
+  <view wx:else class="panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">风险事件列表</view>
+        <view class="action-hint">按事件卡形式展示风险等级、内容摘要、分数与后续动作。</view>
+      </view>
+      <view class="mini-badge">事件中心</view>
+    </view>
+    <view wx:for="{{filteredItems}}" wx:key="index" class="history-item history-item-{{item.risk}}">
+      <view class="history-top">
+        <view>
+          <text class="history-time">{{item.time}}</text>
+          <view class="history-text">{{item.text}}</view>
+        </view>
+        <text class="risk-badge risk-{{item.risk}}">{{riskLabelMap[item.risk]}}</text>
+      </view>
+      <view class="history-meta-row">
+        <view class="history-score">风险分：{{item.score}}</view>
+        <view class="history-meta-tag">{{item.risk === 'high' ? '建议重点干预' : item.risk === 'medium' ? '建议继续复核' : '建议观察留档'}}</view>
+      </view>
+      <view class="history-action-row">
+        <button class="mini-btn" data-action="review" data-risk="{{item.risk}}" data-score="{{item.score}}" bindtap="handleItemAction">加入复核</button>
+        <button class="mini-btn ghost-mini-btn" data-action="profile" data-risk="{{item.risk}}" data-score="{{item.score}}" bindtap="handleItemAction">联动画像</button>
+        <button class="mini-btn ghost-mini-btn" data-action="report" data-risk="{{item.risk}}" data-score="{{item.score}}" data-text="{{item.text}}" bindtap="handleItemAction">查看报告</button>
+        <button wx:if="{{item.risk === 'high'}}" class="mini-btn warning-mini-btn" data-action="guardian" data-risk="{{item.risk}}" data-score="{{item.score}}" bindtap="handleItemAction">通知监护人</button>
+      </view>
+    </view>
+    <view wx:if="{{actionMessage}}" class="panel error-panel feedback-panel">
+      <view class="error-text">{{actionMessage}}</view>
+    </view>
+    <view wx:if="{{successMessage}}" class="panel success-panel feedback-panel">
+      <view class="success-text">{{successMessage}}</view>
+    </view>
+  </view>
+</view>

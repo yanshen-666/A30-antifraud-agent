@@ -1,0 +1,14 @@
+[
+  {
+    "title": "测试知识条目",
+    "content": "这是用于自动化测试的知识内容",
+    "type": "fraud",
+    "source": "pytest"
+  },
+  {
+    "title": "Query知识",
+    "content": "query 模式添加知识内容",
+    "type": "fraud",
+    "source": "手动添加"
+  }
+]

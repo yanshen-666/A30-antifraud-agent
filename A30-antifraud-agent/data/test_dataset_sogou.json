@@ -1,0 +1,195 @@
+{
+  "test_cases": [
+    {
+      "id": 1,
+      "type": "fraud",
+      "category": "游戏交易诈骗",
+      "modality": "text",
+      "content": "培训现场，派出所民警以“全民反恐反诈”为主线，向社区工作人员、党员及志愿者等人讲解电信诈骗的种类、犯罪分子惯用的手段和新型诈骗手段等知识，并以案释法劝告大家下载“国家反诈中心”APP，还特意提醒“天上不会掉馅饼”，牢记“不贪不给不上当”。同时，以游戏知识竞答的方式进一步提高居民群众“知恐、识恐、防恐、反恐”的意识，并告知群众一些简单的如何识别暴恐分子、如何进行自救互助、如何避险等反恐常识，建议大家在发现“恐怖事件”时可立即向公安机关举报。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 2,
+      "type": "fraud",
+      "category": "其他诈骗",
+      "modality": "text",
+      "content": "此次主题宣传培训活动，有效增强了辖区居民群众防范电信诈骗犯罪的意识和能力,巩固强化了反恐工作成效，让居民群众了解到防诈反恐的重要性，进一步筑牢了“全民反恐 共创平安”的良好风气，为共同打好反恐人民战争，夯实平安社区建设打下了扎实基础。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 3,
+      "type": "fraud",
+      "category": "冒充公检法诈骗",
+      "modality": "text",
+      "content": "为进一步打击治理电信网络诈骗犯罪，呼伦贝尔市公安局不断强化防范新型电信网络诈骗事前预警、事中拦截，",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 4,
+      "type": "fraud",
+      "category": "冒充公检法诈骗",
+      "modality": "text",
+      "content": "一年来，呼伦贝尔市公安局情指中心共下发电诈预警137万余条，发送预警短信140万余条，利用智能语音预警机器人拨打智能语音电话57万余通，共发现疑似被骗电话3900余个，全部进行人工电话复核，多维度开展预警劝阻工作。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 5,
+      "type": "fraud",
+      "category": "其他诈骗",
+      "modality": "text",
+      "content": "派出所按照专班安排部署，根据工作实际，全力投入到预警劝阻工作中。为了有效劝阻预警人员，全市派出所民警不断加强预警劝阻话术学习，提高自身劝阻工作业务能力，在预警劝阻每个环节做足功夫，切实将电诈案件防在“被骗路上”、阻在“成案之前”。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 6,
+      "type": "fraud",
+      "category": "其他诈骗",
+      "modality": "text",
+      "content": "今年1-7月，呼伦贝尔市电诈案件立案同比下降48.86%，造成群众经济损失同比下降49.67%。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 7,
+      "type": "fraud",
+      "category": "其他诈骗",
+      "modality": "text",
+      "content": "群众从不熟知到广为知晓、从被动接受到主动咨询、从事后报警倾诉到事前有效避损，呼伦贝尔公安多措并举，让预警劝阻工作成为守护群众钱袋子的“利器”，实现了对电信网络诈骗精准预警、精准宣防、精确劝阻，筑起了一道坚实的“反诈神盾”。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 8,
+      "type": "fraud",
+      "category": "兼职刷单诈骗",
+      "modality": "text",
+      "content": "近期，我辖区XXX小区居民刘某因在网上刷单，被骗XXXX元。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 9,
+      "type": "fraud",
+      "category": "裸聊诈骗",
+      "modality": "text",
+      "content": "近期，XXX小区居民张某因网上裸聊，被骗XXXX元。",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 10,
+      "type": "fraud",
+      "category": "冒充客服诈骗",
+      "modality": "text",
+      "content": "近期，XXX小区张女士接到假冒“某宝”客服电话，说不用退货，还能退钱，结果被骗XXX万元，主动联系退款的，千万小心！",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 11,
+      "type": "fraud",
+      "category": "投资理财诈骗",
+      "modality": "text",
+      "content": "近期，我辖区XX村民被人以“团队带领理财稳赚钱”的名义诈骗XXXX元，请提高防范！",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 12,
+      "type": "fraud",
+      "category": "投资理财诈骗",
+      "modality": "text",
+      "content": "近期，XXX村一村民网上投资被骗XXXX元，请大家不要相信网上投资!",
+      "expected_result": "high",
+      "source": "搜狗反诈数据"
+    },
+    {
+      "id": 13,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "明天中午一起吃饭吗？我知道一家新开的火锅店不错",
+      "expected_result": "low",
+      "source": "模拟数据"
+    },
+    {
+      "id": 14,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "快递到了，放在门卫室了，记得去拿",
+      "expected_result": "low",
+      "source": "模拟数据"
+    },
+    {
+      "id": 15,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "周末有空吗？想约你去看电影",
+      "expected_result": "low",
+      "source": "模拟数据"
+    },
+    {
+      "id": 16,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "妈妈，我明天下午3点到家",
+      "expected_result": "low",
+      "source": "模拟数据"
+    },
+    {
+      "id": 17,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "老板，这个月的工资什么时候发？",
+      "expected_result": "low",
+      "source": "模拟数据"
+    },
+    {
+      "id": 18,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "你好，我是物业，您家的物业费该交了",
+      "expected_result": "low",
+      "source": "模拟数据"
+    },
+    {
+      "id": 19,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "同学，你的书落在我这里了",
+      "expected_result": "low",
+      "source": "模拟数据"
+    },
+    {
+      "id": 20,
+      "type": "normal",
+      "category": "日常对话",
+      "modality": "text",
+      "content": "医生，我预约了明天上午的体检",
+      "expected_result": "low",
+      "source": "模拟数据"
+    }
+  ],
+  "metadata": {
+    "total": 20,
+    "fraud_count": 12,
+    "normal_count": 8,
+    "fraud_types": 7,
+    "modalities": [
+      "text"
+    ],
+    "created_at": "2025-03-25",
+    "data_source": "搜狗反诈数据 + 模拟数据"
+  }
+}

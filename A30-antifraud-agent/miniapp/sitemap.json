@@ -1,0 +1,9 @@
+{
+  "desc": "A30 antifraud miniapp sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

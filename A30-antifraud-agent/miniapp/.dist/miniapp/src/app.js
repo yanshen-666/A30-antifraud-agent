@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.setLatestReportContext = exports.setLatestDetectNavigationContext = exports.setLatestChatContext = exports.setLatestAnalyzeResult = exports.setLatestActionContext = exports.miniappClient = exports.getLatestReportContext = exports.getLatestDetectNavigationContext = exports.getLatestChatContext = exports.getLatestAnalyzeResult = exports.getLatestActionContext = exports.createDefaultMiniappClient = void 0;
+var app_1 = require("../app");
+Object.defineProperty(exports, "createDefaultMiniappClient", { enumerable: true, get: function () { return app_1.createDefaultMiniappClient; } });
+Object.defineProperty(exports, "getLatestActionContext", { enumerable: true, get: function () { return app_1.getLatestActionContext; } });
+Object.defineProperty(exports, "getLatestAnalyzeResult", { enumerable: true, get: function () { return app_1.getLatestAnalyzeResult; } });
+Object.defineProperty(exports, "getLatestChatContext", { enumerable: true, get: function () { return app_1.getLatestChatContext; } });
+Object.defineProperty(exports, "getLatestDetectNavigationContext", { enumerable: true, get: function () { return app_1.getLatestDetectNavigationContext; } });
+Object.defineProperty(exports, "getLatestReportContext", { enumerable: true, get: function () { return app_1.getLatestReportContext; } });
+Object.defineProperty(exports, "miniappClient", { enumerable: true, get: function () { return app_1.miniappClient; } });
+Object.defineProperty(exports, "setLatestActionContext", { enumerable: true, get: function () { return app_1.setLatestActionContext; } });
+Object.defineProperty(exports, "setLatestAnalyzeResult", { enumerable: true, get: function () { return app_1.setLatestAnalyzeResult; } });
+Object.defineProperty(exports, "setLatestChatContext", { enumerable: true, get: function () { return app_1.setLatestChatContext; } });
+Object.defineProperty(exports, "setLatestDetectNavigationContext", { enumerable: true, get: function () { return app_1.setLatestDetectNavigationContext; } });
+Object.defineProperty(exports, "setLatestReportContext", { enumerable: true, get: function () { return app_1.setLatestReportContext; } });

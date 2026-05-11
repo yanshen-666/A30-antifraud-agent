@@ -1,0 +1,207 @@
+<view class="page">
+  <view class="hero-card hero-card-risk {{result ? 'hero-' + result.risk_level : 'hero-idle'}}">
+    <view class="hero-topline">风险研判中心</view>
+    <view class="hero-title">智能检测 / 多模态识别工作台</view>
+    <view class="hero-desc">围绕文本、图片、音频、视频构建“感知 → 研判 → 干预”的小程序检测入口，突出系统不止能识别，还能继续联动后续处置链路。</view>
+    <view class="hero-status-row">
+      <view class="status-pill {{result ? 'status-' + result.risk_level : 'status-idle'}}">
+        {{result ? riskLabelMap[result.risk_level] + '事件待处理' : '等待发起检测'}}
+      </view>
+      <view class="hero-mini-meta">{{result ? detectSummary : '支持文本输入与图片 / 音频 / 视频真实分析'}}</view>
+      <view class="hero-meta-grid">
+        <view class="hero-meta-card">
+          <view class="hero-meta-label">当前重点标签</view>
+          <view class="hero-meta-value">{{keyRiskTag}}</view>
+        </view>
+        <view class="hero-meta-card">
+          <view class="hero-meta-label">后续动作</view>
+          <view class="hero-meta-value">{{nextActionText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel nav-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">联动入口</view>
+        <view class="action-hint">检测完成后，可继续进入历史、画像、监护、报告、助手和知识页形成闭环展示。</view>
+      </view>
+      <view class="mini-badge">闭环联动</view>
+    </view>
+    <view wx:if="{{result && detectSummary}}" class="nav-summary">{{detectSummary}}</view>
+    <view class="action-row nav-row">
+      <button class="ghost-btn nav-btn" bindtap="goToHistory">{{historyActionText}}</button>
+      <button class="ghost-btn nav-btn" bindtap="goToProfile">{{profileActionText}}</button>
+      <button class="ghost-btn nav-btn" bindtap="goToGuardian">{{guardianActionText}}</button>
+      <button class="ghost-btn nav-btn" bindtap="goToReport">查看报告</button>
+      <button class="ghost-btn nav-btn" bindtap="goToChat">助手对话</button>
+      <button class="ghost-btn nav-btn" bindtap="goToKnowledge">知识中心</button>
+    </view>
+  </view>
+
+  <view class="panel insight-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">检测通道</view>
+        <view class="action-hint">保留现有真实分析逻辑，仅强化入口表达与多模态工作台观感。</view>
+      </view>
+      <view class="mini-badge">多模态</view>
+    </view>
+    <view class="capability-grid">
+      <view class="capability-card capability-card-primary">
+        <view class="capability-label">文本检测</view>
+        <view class="capability-value">短信 / 聊天 / 链接</view>
+        <view class="capability-meta">适合快速研判可疑话术与诱导文案</view>
+      </view>
+      <view class="capability-card">
+        <view class="capability-label">媒体检测</view>
+        <view class="capability-value">图片 / 音频 / 视频</view>
+        <view class="capability-meta">支持真实文件上传后直接进入分析链路</view>
+      </view>
+    </view>
+    <view class="process-strip">
+      <view wx:for="{{processSteps}}" wx:key="index" class="process-step {{item.stateClass}}">
+        <view class="process-index">{{item.index}}</view>
+        <view class="process-content">
+          <view class="process-title-row">
+            <view class="process-title">{{item.title}}</view>
+            <view class="process-state {{item.stateClass}}">{{item.stateText}}</view>
+          </view>
+          <view class="process-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">媒体检测</view>
+        <view class="upload-hint">可选择图片 / 音频 / 视频并直接发起真实分析。</view>
+      </view>
+      <view class="mini-badge">文件上传</view>
+    </view>
+    <view class="action-row nav-row">
+      <button
+        wx:for="{{uploadEntryList}}"
+        wx:key="key"
+        class="ghost-btn nav-btn"
+        data-upload-type="{{item.key}}"
+        disabled="{{loading}}"
+        bindtap="handleChooseMedia"
+      >
+        {{item.label}}
+      </button>
+    </view>
+    <view wx:if="{{uploadActionMessage}}" class="upload-feedback-panel">
+      <view class="upload-feedback-title">{{uploadActionTitle}}</view>
+      <view class="helper-text">{{uploadActionMessage}}</view>
+      <view wx:if="{{selectedUploadType}}" class="upload-type-tag">
+        当前入口：{{selectedUploadType === 'image' ? '图片' : selectedUploadType === 'audio' ? '音频' : '视频'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">可疑文本研判</view>
+        <view class="action-hint">输入短信、聊天记录、网址文案等内容，快速形成风险结论。</view>
+      </view>
+      <view class="mini-badge">核心入口</view>
+    </view>
+    <textarea
+      class="textarea"
+      placeholder="请输入短信、聊天记录、链接文案等可疑内容"
+      value="{{text}}"
+      bindinput="handleInput"
+      maxlength="-1"
+    />
+    <view class="action-row">
+      <button class="secondary-btn" bindtap="handleFillExample">填入示例</button>
+      <button class="ghost-btn" disabled="{{loading && !text}}" bindtap="handleClear">清空</button>
+    </view>
+    <button class="primary-btn" loading="{{loading}}" disabled="{{loading || !text.trim()}}" bindtap="handleSubmit">
+      {{loading ? '分析中...' : '立即分析'}}
+    </button>
+    <view wx:if="{{errorMessage}}" class="panel error-panel">
+      <view class="error-text">{{errorMessage}}</view>
+    </view>
+    <view wx:elif="{{!loading && !result}}" class="panel empty-text">提交检测后将在这里展示风险摘要、关键证据、防范建议和后续联动方向。</view>
+  </view>
+
+  <view wx:if="{{result}}" class="panel result-panel">
+    <view class="panel-header">
+      <view>
+        <view class="section-title">分析结果</view>
+        <view class="action-hint">基于当前识别结果，形成可继续追踪和导出的案件摘要。</view>
+      </view>
+      <view class="mini-badge">正式输出</view>
+    </view>
+
+    <view class="result-hero risk-{{result.risk_level}}">
+      <view class="result-hero-top">
+        <view class="risk-badge risk-{{result.risk_level}}">{{riskLabelMap[result.risk_level]}}</view>
+        <view class="risk-score">风险分：{{result.risk_score}}</view>
+      </view>
+      <view class="result-hero-title">{{resultHeroTitle}}</view>
+      <view class="result-hero-desc">{{detectSummary}}</view>
+    </view>
+
+    <view class="summary-grid">
+      <view class="summary-item">
+        <view class="summary-value">{{scamTypeCount}}</view>
+        <view class="summary-label">诈骗类型</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{evidenceCount}}</view>
+        <view class="summary-label">证据点</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{adviceCount}}</view>
+        <view class="summary-label">防范建议</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{guardianNotifiedText}}</view>
+        <view class="summary-label">监护通知</view>
+      </view>
+    </view>
+
+    <view class="detail-card highlight-card">
+      <view class="block-title">研判摘要</view>
+      <view class="result-hero-desc">{{insightSummary}}</view>
+      <view class="tag-list compact-tag-list">
+        <text class="tag">重点标签：{{keyRiskTag}}</text>
+        <text class="tag">下一步：{{nextActionText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{result.scam_types.length}}" class="result-block">
+      <view class="block-title">诈骗类型</view>
+      <view class="tag-list">
+        <text wx:for="{{result.scam_types}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{result.evidence.length}}" class="result-block detail-card">
+      <view class="block-title">关键证据</view>
+      <view wx:for="{{result.evidence}}" wx:key="*this" class="list-item">• {{item}}</view>
+    </view>
+
+    <view wx:if="{{result.advice.length}}" class="result-block detail-card">
+      <view class="block-title">防范建议</view>
+      <view wx:for="{{result.advice}}" wx:key="*this" class="list-item">• {{item}}</view>
+    </view>
+
+    <view wx:if="{{result.extracted_text}}" class="result-block detail-card">
+      <view class="block-title">提取文本</view>
+      <view class="list-item">{{result.extracted_text}}</view>
+    </view>
+
+    <view wx:if="{{result.transcription}}" class="result-block detail-card">
+      <view class="block-title">转写内容</view>
+      <view class="list-item">{{result.transcription}}</view>
+    </view>
+  </view>
+</view>

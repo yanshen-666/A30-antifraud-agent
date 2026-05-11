@@ -1,0 +1,12 @@
+with open('app/services/cases.py', 'w', encoding='utf-8') as f:
+    f.write('# -*- coding: utf-8 -*-\n')
+    f.write('SCAM_CASES = [\n')
+    f.write("    {'id': 'case_001', 'type': '冒充公检法', 'keywords': ['公安局', '检察院', '涉嫌', '洗钱', '安全账户']},\n")
+    f.write("    {'id': 'case_002', 'type': '刷单返利', 'keywords': ['刷单', '返利', '佣金', '垫付']},\n")
+    f.write("    {'id': 'case_003', 'type': '冒充客服', 'keywords': ['客服', '退款', '理赔', '订单异常']},\n")
+    f.write("    {'id': 'case_004', 'type': '虚假投资', 'keywords': ['投资', '理财', '高收益', '稳赚']},\n")
+    f.write("    {'id': 'case_005', 'type': '冒充熟人', 'keywords': ['领导', '老板', '转账', '借钱']},\n")
+    f.write("    {'id': 'case_006', 'type': '虚假征信', 'keywords': ['征信', '校园贷', '注销']},\n")
+    f.write(']\n\n')
+    f.write('def match_scam_type(text):\n')
+    f.write('    return [c for c in SCAM_CASES if any(k in text for k in c["keywords"])]\n')

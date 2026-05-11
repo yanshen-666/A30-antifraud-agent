@@ -1,0 +1,1 @@
+export { createDefaultMiniappClient, getLatestActionContext, getLatestAnalyzeResult, getLatestChatContext, getLatestDetectNavigationContext, getLatestReportContext, miniappClient, setLatestActionContext, setLatestAnalyzeResult, setLatestChatContext, setLatestDetectNavigationContext, setLatestReportContext } from '../app'
